@@ -25,9 +25,10 @@ export default async function handler(req, res) {
     let replyText
     if (matched) {
       replyText = fillTemplate(matched.answer, shop)
-    } else {
-      // 2. Claude AI로 처리
+    } else if (process.env.ANTHROPIC_API_KEY) {
       replyText = await askClaude(userMessage, shop)
+    } else {
+      replyText = `안녕하세요 ${shop.name}입니다 😊\n\n더 자세한 문의는 아래로 연락해 주세요!\n📞 ${shop.phone}\n📅 예약: ${shop.reservationLink}`
     }
 
     // 카카오i 오픈빌더 응답 형식
